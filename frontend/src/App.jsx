@@ -1,35 +1,37 @@
 import { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Atom, BookOpen, Check, ChevronDown, CirclePlay, Flame, GraduationCap, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, X, Zap } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, CirclePlay, Clock3, Command, Flame, GraduationCap, Menu, Search, Sparkles, Target, Trophy, X, Zap } from 'lucide-react';
 import { setQuery, setTrack } from './store';
 
 const exams = [
-  { name: 'UPSC Civil Services', category: 'Government', short: 'UPSC', color: 'from-lime-200 to-emerald-100', icon: '✳' },
-  { name: 'SSC CGL', category: 'Government', short: 'SSC', color: 'from-sky-200 to-cyan-100', icon: '◈' },
-  { name: 'Banking Exams', category: 'Banking', short: 'BANK', color: 'from-orange-200 to-amber-100', icon: '⌁' },
-  { name: 'Railway Exams', category: 'Government', short: 'RRB', color: 'from-violet-200 to-fuchsia-100', icon: '↗' }
+  { name: 'UPSC Civil Services', category: 'Government', code: '01', tag: 'CIVIL SERVICES', tone: 'blue' },
+  { name: 'SSC CGL', category: 'Government', code: '02', tag: 'STAFF SELECTION', tone: 'orange' },
+  { name: 'Banking Exams', category: 'Banking', code: '03', tag: 'BANKING', tone: 'violet' },
+  { name: 'Railway Exams', category: 'Government', code: '04', tag: 'RAILWAYS', tone: 'lime' }
 ];
 const tracks = ['All exams', 'Government', 'Banking', 'Teaching'];
+const ease = [.22, 1, .36, 1];
 
-function MagneticButton({ children, className = '', onClick }) {
-  return <motion.button whileHover={{ y: -3, scale: 1.025 }} whileTap={{ scale: .97 }} onClick={onClick} className={className}>{children}</motion.button>;
-}
-function DashboardVisual() {
+function Reveal({ children, delay = 0, className = '' }) {
   const reduce = useReducedMotion();
-  return <div className="visual-stage" aria-label="Preview of the TEST KARO learning dashboard">
-    <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-    <motion.div className="orb orb-main" animate={reduce ? {} : { y: [0, -14, 0], rotate: [0, 5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}><span>TK</span><i /></motion.div>
-    <motion.div className="float-card card-streak" animate={reduce ? {} : { y: [0, -9, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-      <div className="mini-icon"><Flame size={16}/></div><div><b>7 day streak</b><small>You're on fire!</small></div><span className="spark">✦</span>
+  return <motion.div className={className} initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .7, delay, ease }}>{children}</motion.div>;
+}
+function HeroProduct() {
+  const reduce = useReducedMotion();
+  return <div className="hero-art" aria-label="TEST KARO exam preparation dashboard preview">
+    <motion.div className="art-sun" animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 55, repeat: Infinity, ease: 'linear' }} />
+    <motion.div className="art-ring ring-a" animate={reduce ? {} : { rotate: -360 }} transition={{ duration: 65, repeat: Infinity, ease: 'linear' }} />
+    <motion.div className="art-ring ring-b" animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 85, repeat: Infinity, ease: 'linear' }} />
+    <motion.div className="hero-product-card" initial={{ opacity: 0, y: 35, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: -3 }} transition={{ duration: 1, delay: .35, ease }}>
+      <div className="product-top"><span className="product-brand"><i>t.</i> TEST KARO</span><span className="product-live"><b/> YOUR STUDY SPACE</span></div>
+      <div className="product-welcome"><div><small>MONDAY, YOUR DAY ONE</small><h3>Let's make<br/>it count<span>.</span></h3></div><div className="product-avatar">G</div></div>
+      <div className="product-progress"><div className="progress-copy"><span>WEEKLY FOCUS</span><b>4.5 <small>/ 6 hrs</small></b></div><div className="progress-track"><i/></div><div className="progress-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+      <div className="product-next"><div className="next-icon"><Target size={17}/></div><div><small>UP NEXT · 12 MIN</small><b>Daily practice set</b></div><span className="next-arrow"><ArrowUpRight size={17}/></span></div>
     </motion.div>
-    <motion.div className="float-card card-score" animate={reduce ? {} : { y: [0, 10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: .5 }}>
-      <div className="score-head"><span>YOUR ACCURACY</span><b>86%</b></div><div className="bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><small>↑ 12% this week</small>
-    </motion.div>
-    <motion.div className="float-card card-test" animate={reduce ? {} : { x: [0, 7, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}>
-      <div className="test-mark"><Target size={18}/></div><div><b>Daily practice</b><small>15 questions · 12 min</small></div><ArrowUpRight size={17}/>
-    </motion.div>
-    <div className="visual-caption"><span className="pulse-dot"/> YOUR PREPARATION, IN MOTION</div>
+    <motion.div className="art-float float-flame" animate={reduce ? {} : { y: [0, -10, 0], rotate: [-6, 2, -6] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Flame size={17}/><span><b>7 day streak</b><small>Keep the spark alive</small></span></motion.div>
+    <motion.div className="art-float float-score" animate={reduce ? {} : { y: [0, 9, 0], rotate: [5, 0, 5] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}><span className="score-ring">86</span><span><b>You're improving</b><small>One step at a time</small></span></motion.div>
+    <span className="art-index">FIG. 01 <i/> YOUR NEXT CHAPTER</span>
   </div>;
 }
 function App() {
@@ -37,56 +39,46 @@ function App() {
   const { query, selectedTrack } = useSelector(s => s.discovery);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState(0);
-  const reduce = useReducedMotion();
   const filtered = useMemo(() => exams.filter(e => (selectedTrack === 'All exams' || e.category === selectedTrack) && e.name.toLowerCase().includes(query.toLowerCase())), [query, selectedTrack]);
-  const reveal = { initial: { opacity: 0, y: reduce ? 0 : 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .18 }, transition: { duration: .65, ease: [.22, 1, .36, 1] } };
-
-  return <div className="min-h-screen overflow-hidden bg-paper text-ink">
-    <div className="announcement"><Sparkles size={13}/> A calmer, smarter way to prepare <span>— built around your next big win.</span></div>
-    <header className="site-header">
-      <a href="#" className="brand"><span className="brand-mark">t<span>.</span></span><span>TEST KARO<small>LEARN WITH INTENT</small></span></a>
-      <nav className="desktop-nav"><a href="#exams">Explore exams</a><a href="#method">How it works</a><a href="#insights">Your edge</a></nav>
-      <div className="header-actions"><a className="login-link" href="#start">Log in</a><MagneticButton className="nav-cta" onClick={() => document.querySelector('#exams')?.scrollIntoView({behavior:'smooth'})}>Find your exam <ArrowUpRight size={15}/></MagneticButton></div>
-      <button className="mobile-menu" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-      {menuOpen && <motion.div initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} className="mobile-drawer"><a onClick={()=>setMenuOpen(false)} href="#exams">Explore exams</a><a onClick={()=>setMenuOpen(false)} href="#method">How it works</a><a onClick={()=>setMenuOpen(false)} href="#insights">Your edge</a><a onClick={()=>setMenuOpen(false)} href="#start">Get started ↗</a></motion.div>}
-    </header>
-
+  const goToExams = () => document.querySelector('#exams')?.scrollIntoView({ behavior: 'smooth' });
+  return <div className="app-shell">
+    <div className="top-note"><Sparkles size={13}/> A LITTLE MORE CLARITY. A LOT MORE CONFIDENCE. <span>SCROLL TO EXPLORE ↓</span></div>
+    <header className="header-wrap"><a href="#" className="wordmark"><span>t<span>.</span></span><b>TEST KARO</b></a><nav className="main-nav"><a href="#exams">Discover exams</a><a href="#method">The method</a><a href="#edge">Why it works</a></nav><div className="header-right"><a href="#start">Log in</a><button onClick={goToExams}>Start exploring <ArrowUpRight size={15}/></button></div><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>{menuOpen&&<motion.nav className="mobile-menu-panel" initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}}><a href="#exams" onClick={()=>setMenuOpen(false)}>Discover exams</a><a href="#method" onClick={()=>setMenuOpen(false)}>The method</a><a href="#edge" onClick={()=>setMenuOpen(false)}>Why it works</a><a href="#start" onClick={()=>setMenuOpen(false)}>Get started ↗</a></motion.nav>}</header>
     <main>
-      <section className="hero-section">
-        <div className="hero-glow"/><div className="hero-grid"/>
-        <div className="hero-content">
-          <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.65}} className="eyebrow"><span className="eyebrow-dot"/> THE NEXT CHAPTER STARTS HERE</motion.div>
-          <motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.85,delay:.1,ease:[.22,1,.36,1]}}>Don't just prepare.<br/><em>Prepare to win.</em></motion.h1>
-          <motion.p className="hero-copy" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.4,duration:.8}}>A more focused way to study, practice and see your progress. Your next big result begins with one small step.</motion.p>
-          <motion.div className="hero-actions" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.55}}><MagneticButton className="primary-btn" onClick={()=>document.querySelector('#exams')?.scrollIntoView({behavior:'smooth'})}>Find your exam <ArrowUpRight size={17}/></MagneticButton><a href="#method" className="watch-link"><span><CirclePlay size={17}/></span> See how it works</a></motion.div>
-          <div className="hero-proof"><div className="avatar-stack"><i>G</i><i>A</i><i>T</i><i>+</i></div><span>Made for focused minds.<br/><b>Built for meaningful progress.</b></span></div>
+      <section className="hero">
+        <div className="hero-noise"/><div className="hero-copy">
+          <motion.div className="hero-kicker" initial={{opacity:0,x:-16}} animate={{opacity:1,x:0}} transition={{duration:.7}}><span/> THE NEW WAY TO GET THERE</motion.div>
+          <motion.h1 initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.08,ease}}>Big goals.<br/><em>Clear game plan.</em></motion.h1>
+          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.42,duration:.7}}>Less overwhelm. More momentum. Find your exam, build your rhythm, and make every practice session mean something.</motion.p>
+          <motion.div className="hero-buttons" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.55}}><button className="button-bright" onClick={goToExams}>Find my exam <ArrowUpRight size={17}/></button><a href="#method" className="play-link"><span><CirclePlay size={17}/></span> See the approach</a></motion.div>
+          <motion.div className="hero-footnote" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.8}}><span className="tiny-stars">✳ ✳ ✳</span><span>Made for the work behind<br/><b>your biggest goals.</b></span><span className="footnote-line"/></motion.div>
         </div>
-        <DashboardVisual/>
-        <a href="#exams" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
+        <HeroProduct/>
+        <a className="hero-scroll" href="#exams"><span>SCROLL TO DISCOVER</span><ArrowDownRight size={17}/></a>
+        <span className="hero-side-label">FOCUS / PRACTICE / PROGRESS</span>
       </section>
 
-      <section className="marquee-band" aria-label="Learning principles"><div className="marquee-track">{Array.from({length:2}).map((_,i)=><div className="marquee-row" key={i}><span>STAY CURIOUS</span><i>✳</i><span>PRACTICE WITH PURPOSE</span><i>✳</i><span>MAKE EVERY ATTEMPT COUNT</span><i>✳</i><span>YOUR NEXT WIN IS CLOSER</span><i>✳</i></div>)}</div></section>
+      <section className="ticker"><div className="ticker-track">{Array.from({length:2}).map((_,i)=><div className="ticker-line" key={i}><b>SHOW UP</b><i>✳</i><b>STAY CURIOUS</b><i>✳</i><b>GET A LITTLE BETTER</b><i>✳</i><b>REPEAT</b><i>✳</i><b>SHOW UP</b><i>✳</i><b>STAY CURIOUS</b><i>✳</i><b>GET A LITTLE BETTER</b><i>✳</i><b>REPEAT</b><i>✳</i></div>)}</div></section>
 
-      <section id="exams" className="section-wrap exams-section">
-        <motion.div {...reveal} className="section-heading"><div><span className="section-kicker">01 / FIND YOUR DIRECTION</span><h2>One goal.<br/><em>Many ways forward.</em></h2></div><p>Start with the exam you're working towards. We'll help you find a clear path to practice.</p></motion.div>
-        <motion.div {...reveal} className="search-panel"><Search size={19}/><input value={query} onChange={e=>dispatch(setQuery(e.target.value))} placeholder="Search your exam — UPSC, SSC, Banking..." aria-label="Search exams"/><kbd>⌘ K</kbd></motion.div>
-        <div className="filter-row">{tracks.map(t=><button key={t} onClick={()=>dispatch(setTrack(t))} className={selectedTrack===t?'filter active':'filter'}>{t}</button>)}</div>
-        <div className="exam-grid">{filtered.map((exam,i)=><motion.a href="#start" key={exam.short} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}} whileHover={{y:-8}} className="exam-card"><div className={'exam-art bg-gradient-to-br '+exam.color}><span>{exam.icon}</span><small>{exam.short}</small></div><div className="exam-card-copy"><span>{exam.category} EXAM</span><h3>{exam.name}</h3><ArrowUpRight size={18}/></div></motion.a>)}</div>
-        {filtered.length===0 && <p className="empty-state">No demo exam matches that search. Try another keyword.</p>}
+      <section id="exams" className="discover section-pad"><Reveal className="section-intro"><div><span className="eyebrow-dark">01 — PICK YOUR DIRECTION</span><h2>What's the<br/><em>big goal?</em></h2></div><p>Every journey starts somewhere. Choose the exam you're aiming for and we'll help you take the next step.</p></Reveal>
+        <Reveal className="exam-tools" delay={.08}><div className="search-field"><Search size={18}/><input value={query} onChange={e=>dispatch(setQuery(e.target.value))} placeholder="Search exams, categories..." aria-label="Search exams"/><kbd><Command size={11}/> K</kbd></div><div className="filters">{tracks.map(t=><button key={t} onClick={()=>dispatch(setTrack(t))} className={selectedTrack===t?'selected':''}>{t}</button>)}</div></Reveal>
+        <div className="exam-list">{filtered.map((exam,i)=><motion.a href="#start" key={exam.code} className={'exam-row '+exam.tone} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08,duration:.55,ease}} whileHover={{x:7}}><span className="exam-number">{exam.code}</span><span className="exam-main"><small>{exam.tag}</small><b>{exam.name}</b></span><span className="exam-arrow"><ArrowUpRight size={20}/></span><span className="exam-row-glow"/></motion.a>)}</div>
+        {filtered.length===0&&<p className="no-results">No demo exams found. Try a different search.</p>}
+        <div className="discover-bottom"><span>YOUR NEXT STEP IS CLOSER THAN YOU THINK.</span><span>04 STARTING POINTS <ArrowDownRight size={14}/></span></div>
       </section>
 
-      <section id="method" className="method-section"><div className="section-wrap"><motion.div {...reveal} className="section-heading light-heading"><div><span className="section-kicker">02 / A BETTER RHYTHM</span><h2>Small steps.<br/><em>Serious momentum.</em></h2></div><p>Good preparation isn't about doing everything. It's about doing the right things, consistently.</p></motion.div>
-        <div className="steps-grid">{[{n:'01',icon:<BookOpen/>,title:'Choose your path',body:'Find the exam and practice track that matches your goal.'},{n:'02',icon:<Zap/>,title:'Build your rhythm',body:'Take focused tests and make every practice session count.'},{n:'03',icon:<Trophy/>,title:'See your progress',body:'Understand your strengths and know what to improve next.'}].map((s,i)=><motion.article {...reveal} transition={{duration:.6,delay:i*.12}} key={s.n} className="step-card"><div className="step-top"><span>{s.n}</span><div>{s.icon}</div></div><h3>{s.title}</h3><p>{s.body}</p><span className="step-line"/></motion.article>)}</div>
-      </div></section>
+      <section id="method" className="method"><div className="method-inner"><Reveal className="method-heading"><span className="eyebrow-light">02 — THE METHOD</span><h2>Make progress<br/>your <em>new habit.</em></h2><p>Not another complicated study plan. Just a simple system that keeps you moving.</p></Reveal><div className="method-cards"><Reveal delay={.05}><article className="method-card card-one"><span className="method-num">01 / START</span><div className="method-icon"><BookOpen/></div><h3>Know your<br/>destination.</h3><p>Choose the exam that matters to you. Start with direction, not distraction.</p><ArrowUpRight className="method-arrow"/></article></Reveal><Reveal delay={.15}><article className="method-card card-two"><span className="method-num">02 / PRACTICE</span><div className="method-icon"><Zap/></div><h3>Build your<br/>momentum.</h3><p>Short, focused practice sessions turn intention into a repeatable rhythm.</p><ArrowUpRight className="method-arrow"/></article></Reveal><Reveal delay={.25}><article className="method-card card-three"><span className="method-num">03 / IMPROVE</span><div className="method-icon"><Trophy/></div><h3>See how far<br/>you've come.</h3><p>Reflect on your attempts, find your gaps, and make the next one count.</p><ArrowUpRight className="method-arrow"/></article></Reveal></div></div></section>
 
-      <section id="insights" className="insight-section section-wrap"><motion.div {...reveal} className="insight-copy"><span className="section-kicker">03 / YOUR UNFAIR ADVANTAGE</span><h2>Progress you can <em>feel.</em></h2><p>Turn every attempt into a useful signal. A thoughtful practice routine helps you spot patterns, build confidence and keep moving.</p><a href="#start" className="text-link">Make your next move <ArrowUpRight size={17}/></a></motion.div><motion.div {...reveal} className="insight-visual"><div className="insight-card"><div className="insight-top"><span>WEEKLY MOMENTUM</span><span className="live-tag"><i/> DEMO PREVIEW</span></div><div className="insight-number">Keep showing up<span>✳</span></div><div className="chart-bars">{[32,48,40,64,53,78,92].map((h,i)=><div key={i} style={{height:h+'%'}}><i/></div>)}</div><div className="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div className="insight-foot"><span><Check size={14}/> Consistency over intensity</span><span>YOUR PACE</span></div></div><div className="insight-orb"/></motion.div></section>
+      <section id="edge" className="edge section-pad"><Reveal className="edge-heading"><span className="eyebrow-dark">03 — BUILT AROUND YOU</span><h2>Serious prep.<br/><em>Human pace.</em></h2><p>Big ambitions don't need a noisy interface. They need the right tools, right when you need them.</p></Reveal><Reveal className="edge-board" delay={.1}><div className="board-head"><span><i/> YOUR PRACTICE SPACE</span><span>DESIGN PREVIEW · NOT LIVE DATA</span></div><div className="board-content"><div className="board-message"><small>A GOOD DAY TO BEGIN</small><h3>Consistency<br/>looks good on you.</h3><p>Build a little momentum today. Your future self will thank you.</p><button onClick={goToExams}>Choose a practice path <ArrowRight size={16}/></button></div><div className="board-stats"><div className="stat-tile stat-dark"><span>FOCUS MODE</span><b>ON<span>↗</span></b><small>One thing at a time.</small></div><div className="stat-tile stat-peach"><span>DAILY INTENTION</span><b>15 <small>MIN</small></b><small>Start small. Stay steady.</small></div><div className="stat-tile stat-lilac"><span>YOUR TOOLKIT</span><div><i><Target size={16}/></i><i><Clock3 size={16}/></i><i><Check size={16}/></i></div><small>Everything in its place.</small></div></div></div></Reveal></section>
 
-      <section className="faq-section section-wrap"><motion.div {...reveal} className="section-heading"><div><span className="section-kicker">04 / GOOD TO KNOW</span><h2>Clear answers.<br/><em>Clearer focus.</em></h2></div><p>A few things worth knowing before you begin.</p></motion.div><div className="faq-list">{[{q:'Is TEST KARO built for mobile?',a:'Absolutely. The experience is designed mobile-first, with touch-friendly controls, readable type and lightweight motion.'},{q:'Can I explore different exam categories?',a:'Yes. Use the exam discovery section to explore the demo categories and search for your preparation track.'},{q:'Does this demo show live performance data?',a:'No. The charts and progress visuals in this design demo are illustrative UI previews, not real student statistics.'}].map((f,i)=><div className="faq-item" key={f.q}><button onClick={()=>setActiveFaq(activeFaq===i?-1:i)}><span>{f.q}</span><ChevronDown className={activeFaq===i?'rotate-180':''}/></button>{activeFaq===i&&<motion.p initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}}>{f.a}</motion.p>}</div>)}</div></section>
+      <section className="quote-band"><span className="quote-mark">“</span><p>You don't have to see the whole staircase.<br/><em>Just take the next step.</em></p><span className="quote-credit">A REMINDER FOR THE JOURNEY</span></section>
 
-      <section id="start" className="final-cta"><div className="cta-shape shape-a"/><div className="cta-shape shape-b"/><motion.div {...reveal} className="cta-inner"><span className="section-kicker">YOUR NEXT CHAPTER</span><h2>Make your next<br/><em>attempt count.</em></h2><p>Start with a goal. Build a rhythm. Keep getting better.</p><MagneticButton className="cta-button" onClick={()=>document.querySelector('#exams')?.scrollIntoView({behavior:'smooth'})}>Explore your exams <ArrowUpRight size={17}/></MagneticButton></motion.div></section>
+      <section className="faq section-pad"><Reveal className="section-intro"><div><span className="eyebrow-dark">04 — THE LITTLE DETAILS</span><h2>Good to<br/><em>know.</em></h2></div><p>A few quick answers before you get started.</p></Reveal><div className="faq-list">{[{q:'Is this experience designed for mobile?',a:'Yes. The layout is designed mobile-first with comfortable tap targets, readable type, and motion that adapts to smaller devices.'},{q:'Are the exam listings live?',a:'This is a visual demo. The current exam list is sample content; it is not connected to your production TEST KARO catalogue yet.'},{q:'Are the progress cards real student data?',a:'No. Dashboard numbers and progress cards are illustrative design previews only.'}].map((f,i)=><div className="faq-item" key={f.q}><button onClick={()=>setActiveFaq(activeFaq===i?-1:i)}><span>{f.q}</span><ChevronDown className={activeFaq===i?'open':''}/></button>{activeFaq===i&&<motion.p initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}}>{f.a}</motion.p>}</div>)}</div></section>
+
+      <section id="start" className="closing"><div className="closing-orbit"/><Reveal className="closing-content"><span className="eyebrow-light">THE FIRST STEP IS YOURS</span><h2>Ready when<br/><em>you are.</em></h2><p>Pick a goal. Find your rhythm. Keep going.</p><button onClick={goToExams}>Explore your exams <ArrowUpRight size={17}/></button></Reveal><span className="closing-side">MAKE THE NEXT MOVE / 2027</span></section>
     </main>
-    <footer className="footer"><a href="#" className="brand footer-brand"><span className="brand-mark">t<span>.</span></span><span>TEST KARO<small>LEARN WITH INTENT</small></span></a><span>Thoughtful practice. Meaningful progress.</span><span>© 2026 TEST KARO · DESIGN DEMO</span></footer>
-    <nav className="mobile-bottom"><a href="#"><GraduationCap/><span>Home</span></a><a href="#exams"><Search/><span>Explore</span></a><a href="#method"><Atom/><span>Practice</span></a><a href="#insights"><ShieldCheck/><span>Progress</span></a></nav>
+    <footer className="footer"><a href="#" className="wordmark"><span>t<span>.</span></span><b>TEST KARO</b></a><span>Made for the work behind your biggest goals.</span><span>© 2027 TEST KARO · CONCEPT DEMO</span></footer>
+    <nav className="mobile-dock"><a href="#"><GraduationCap/><span>Home</span></a><a href="#exams"><Search/><span>Explore</span></a><a href="#method"><Zap/><span>Practice</span></a><a href="#edge"><Target/><span>Progress</span></a></nav>
   </div>;
 }
 export default App;
